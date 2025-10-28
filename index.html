@@ -334,6 +334,36 @@
             font-size: 0.8em;
             padding-top: 15px;
         }
+
+        /* Footer copyright */
+            /* Footer copyright */
+            footer.site-footer {
+                text-align: center;
+                color: #666;
+                font-size: 0.9em;
+                margin-top: 18px;
+                padding: 8px 0;
+            }
+
+            /* Machine-internal copyright (placed under product drop area) */
+            .machine-footer {
+                margin-top: 8px;
+                color: #ccc;
+                font-size: 0.85em;
+                text-align: center;
+                padding-top: 6px;
+                border-top: 1px solid rgba(255,255,255,0.04);
+            }
+
+        /* Machine-internal copyright (placed under product drop area) */
+        .machine-footer {
+            margin-top: 8px;
+            color: #ccc;
+            font-size: 0.85em;
+            text-align: center;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
     </style>
 </head>
 <body>
@@ -408,6 +438,9 @@
         <div id="output-area">
             <p>Product Drop Area</p>
         </div>
+
+        <!-- Copyright placed directly below machine result -->
+        <div class="machine-footer">© junnel</div>
     </div>
 
     <div class="coin-changer">
@@ -416,7 +449,6 @@
         <div class="slot change-return-tray">Change Return</div>
     </div>
 </div>
-
 <script>
     // --- Vending Machine JavaScript Logic ---
 
