@@ -218,7 +218,7 @@
         
         /* NEW STYLES for Money Selection Buttons */
         .money-selection {
-            grid-template-columns: repeat(4, 1fr); /* 4 buttons per row for money */
+            grid-template-columns: repeat(5, 1fr); /* Changed to 5 for NT$ 5 button */
             margin-bottom: 10px;
         }
 
@@ -334,36 +334,6 @@
             font-size: 0.8em;
             padding-top: 15px;
         }
-
-        /* Footer copyright */
-            /* Footer copyright */
-            footer.site-footer {
-                text-align: center;
-                color: #666;
-                font-size: 0.9em;
-                margin-top: 18px;
-                padding: 8px 0;
-            }
-
-            /* Machine-internal copyright (placed under product drop area) */
-            .machine-footer {
-                margin-top: 8px;
-                color: #ccc;
-                font-size: 0.85em;
-                text-align: center;
-                padding-top: 6px;
-                border-top: 1px solid rgba(255,255,255,0.04);
-            }
-
-        /* Machine-internal copyright (placed under product drop area) */
-        .machine-footer {
-            margin-top: 8px;
-            color: #ccc;
-            font-size: 0.85em;
-            text-align: center;
-            padding-top: 6px;
-            border-top: 1px solid rgba(255,255,255,0.04);
-        }
     </style>
 </head>
 <body>
@@ -426,7 +396,7 @@
             
             <label>Insert Money (NT$):</label>
             <div class="code-selection money-selection" id="money-selection-buttons">
-                <button data-value="10">10</button>
+                <button data-value="5">5</button> <button data-value="10">10</button>
                 <button data-value="20">20</button>
                 <button data-value="50">50</button>
                 <button data-value="100">100</button>
@@ -438,9 +408,6 @@
         <div id="output-area">
             <p>Product Drop Area</p>
         </div>
-
-        <!-- Copyright placed directly below machine result -->
-        <div class="machine-footer">© junnel</div>
     </div>
 
     <div class="coin-changer">
@@ -449,6 +416,7 @@
         <div class="slot change-return-tray">Change Return</div>
     </div>
 </div>
+
 <script>
     // --- Vending Machine JavaScript Logic ---
 
@@ -456,15 +424,17 @@
     let currentBalance = 0;
     let selectedCode = '';
     
-    // Coin Inventory (NT$ 10, 20, 50, 100 are common coins/small bills in Taiwan)
+    // Coin Inventory (UPDATED to include NT$ 5 and increased stock for better change-making)
     let coinInventory = {
-        10: 10, // Ten NTD coins
-        20: 5,  // Twenty NTD coins
-        50: 4,  // Fifty NTD coins
-        100: 2  // One hundred NTD bill (or coin, if available)
+        5: 15,    // Fifteen NT$ 5 coins
+        10: 20,   // Twenty NTD coins
+        20: 10,   // Ten NTD coins
+        50: 8,    // Eight NTD coins
+        100: 4    // Four NTD bills/coins
     };
     
-    const ACCEPTED_DENOMINATIONS = [10, 20, 50, 100]; // Denominations the machine can accept/use
+    // NT$ 5 added to accepted denominations
+    const ACCEPTED_DENOMINATIONS = [5, 10, 20, 50, 100]; 
 
     // Get DOM elements
     const displayScreen = document.getElementById('display-screen');
@@ -476,7 +446,7 @@
     const changeReturnTray = document.querySelector('.change-return-tray');  
     const codeButtons = document.querySelectorAll('#code-selection-buttons button'); 
     
-    // NEW: Get the money buttons
+    // Get the money buttons
     const moneyButtons = document.querySelectorAll('#money-selection-buttons button'); 
 
     // Available products (Mirroring the HTML data attributes)
@@ -654,7 +624,6 @@
             }
 
             // Add standard denominations to the machine's inventory for change-making
-            // Since we're using buttons with accepted denominations, this is simplified.
             coinInventory[amount] = (coinInventory[amount] || 0) + 1;
             
             currentBalance += amount;
